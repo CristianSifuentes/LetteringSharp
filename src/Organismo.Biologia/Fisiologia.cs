@@ -24,6 +24,7 @@ public static class Fisiologia
     public const int AtpGlucolisis = 2;                // por glucosa, sin mitocondrias
     public const int AtpPorImpulso = 3;
     public const int AtpPorContraccion = 2;
+    public const int AtpPorAminoacido = 4;             // Fase 5 · Paso 4: lo que gasta el ribosoma por cada aminoácido
 
     // Fase 2 — static { get; }: propiedad de solo lectura que pertenece al tipo.
     // Se calcula al ejecutar, una sola vez. TimeSpan no puede ser const (CS0283).
