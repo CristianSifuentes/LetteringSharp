@@ -2,6 +2,8 @@
 // Fase 5 — Pruebas de interfaces y herencia.
 // Patrón AAA: Arrange (preparar), Act (actuar), Assert (comprobar).
 // ============================================================================
+using Organismo.Biologia;
+using Organismo.Biologia.Celulas;
 using Organismo.Biologia.Organulos;
 
 namespace Organismo.Pruebas;
@@ -90,5 +92,54 @@ public class OrganuloPruebas
         // Assert
         Assert.False(organulo is Mitocondria);
         Assert.Throws<InvalidCastException>(accion);
+    }
+
+    // Fase 5 · Paso 4 — Un Ribosoma cumple DOS contratos a la vez.
+    [Fact]
+    public void UnRibosomaEsOrganuloYConsumidorDeAtp()
+    {
+        // Arrange
+        var ribosoma = new Ribosoma();
+
+        // Act + Assert: se puede tratar como cualquiera de las dos interfaces
+        Assert.IsAssignableFrom<IOrganulo>(ribosoma);
+        Assert.IsAssignableFrom<IConsumidorAtp>(ribosoma);
+    }
+
+    // Fase 5 · Paso 4 — Polimorfismo con la segunda interfaz: Neurona y Ribosoma no se parecen
+    // en nada, pero los dos consumen ATP, así que caben en el mismo arreglo.
+    [Fact]
+    public void LosConsumidoresSumanSuCostePorAccion()
+    {
+        // Arrange
+        IConsumidorAtp[] consumidores = new IConsumidorAtp[]
+        {
+            new Neurona(new Mitocondria()),   // célula
+            new Ribosoma(),                   // orgánulo
+        };
+        var total = 0;
+
+        // Act
+        foreach (var consumidor in consumidores)
+        {
+            total += consumidor.AtpPorAccion;
+        }
+
+        // Assert: 3 (impulso) + 4 (aminoácido)
+        Assert.Equal(Fisiologia.AtpPorImpulso + Fisiologia.AtpPorAminoacido, total);
+        Assert.Equal(7, total);
+    }
+
+    // Fase 5 · Paso 4 — Cada tipo implementa SOLO los contratos que declara.
+    [Fact]
+    public void CadaTipoCumpleSoloSusContratos()
+    {
+        // Arrange
+        object mitocondria = new Mitocondria();
+        object neurona = new Neurona(new Mitocondria());
+
+        // Assert
+        Assert.False(mitocondria is IConsumidorAtp);   // produce ATP, no lo consume
+        Assert.False(neurona is IOrganulo);            // es una célula, no un orgánulo
     }
 }
