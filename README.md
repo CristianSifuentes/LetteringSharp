@@ -3,7 +3,7 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 3**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 4**.
 
 ```mermaid
 classDiagram
@@ -19,7 +19,12 @@ classDiagram
             +const int AtpGlucolisis
             +const int AtpPorImpulso
             +const int AtpPorContraccion
+            +const int AtpPorAminoacido
             +TimeSpan VidaGlobuloRojo$
+        }
+        class IConsumidorAtp {
+            <<interface · F5>>
+            +int AtpPorAccion
         }
         class Ensamblado {
             <<internal static · F3>>
@@ -76,6 +81,7 @@ classDiagram
         class Ribosoma {
             <<sealed class · F5>>
             +string Nombre
+            +int AtpPorAccion
         }
     }
 
@@ -84,12 +90,15 @@ classDiagram
             <<sealed class · F4>>
             -readonly Mitocondria _mitocondria
             +int Impulsos
+            +int AtpPorAccion
             +Disparar() void
         }
     }
 
     IOrganulo <|.. Mitocondria : implementa
     IOrganulo <|.. Ribosoma : implementa
+    IConsumidorAtp <|.. Ribosoma : implementa
+    IConsumidorAtp <|.. Neurona : implementa
     Neurona o-- Mitocondria : tiene (referencia)
     Mitocondria ..> Glucosa : respira
     Mitocondria ..> Fisiologia : usa constantes
@@ -118,7 +127,8 @@ F3     ├─ Moleculas: Adn, Glucosa, ImpulsoElectrico, Hormona  (datos inmutab
 F3     ├─ Ensamblado (internal) · Bases (file)
 F4     ├─ Organulos: Mitocondria  (estado: produce y gasta ATP)
 F4     ├─ Celulas:   Neurona ──usa──▶ Mitocondria
-F5     └─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
+F5     ├─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
+F5     └─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
 ```
 
 
