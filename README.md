@@ -3,7 +3,7 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 4**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 5**.
 
 ```mermaid
 classDiagram
@@ -66,11 +66,14 @@ classDiagram
             <<interface · F5>>
             +string Nombre
         }
+        class Organulo {
+            <<abstract class · F5>>
+            +string Nombre
+        }
         class Mitocondria {
             <<sealed class · F4>>
             -const int CapacidadPorDefecto
             -readonly int _capacidadMaxima
-            +string Nombre
             +int Atp
             +bool EstaAgotada
             +int CapacidadMaxima
@@ -80,7 +83,6 @@ classDiagram
         }
         class Ribosoma {
             <<sealed class · F5>>
-            +string Nombre
             +int AtpPorAccion
         }
     }
@@ -95,8 +97,9 @@ classDiagram
         }
     }
 
-    IOrganulo <|.. Mitocondria : implementa
-    IOrganulo <|.. Ribosoma : implementa
+    IOrganulo <|.. Organulo : implementa
+    Organulo <|-- Mitocondria : hereda
+    Organulo <|-- Ribosoma : hereda
     IConsumidorAtp <|.. Ribosoma : implementa
     IConsumidorAtp <|.. Neurona : implementa
     Neurona o-- Mitocondria : tiene (referencia)
@@ -114,7 +117,8 @@ Cómo leerlo:
 
 | Flecha | Significado | Ejemplo |
 |---|---|---|
-| `<\|..` (triángulo y línea discontinua) | implementa una interfaz | `Mitocondria` implementa `IOrganulo` |
+| `<\|..` (triángulo y línea discontinua) | implementa una interfaz | `Organulo` implementa `IOrganulo` |
+| `<\|--` (triángulo y línea continua) | hereda de una clase | `Mitocondria` hereda de `Organulo` |
 | `o--` (rombo) | tiene una referencia a otro objeto | `Neurona` guarda su `Mitocondria` |
 | `..>` (línea discontinua) | usa o depende de | `Mitocondria` usa `Glucosa` y `Fisiologia` |
 
@@ -128,7 +132,8 @@ F3     ├─ Ensamblado (internal) · Bases (file)
 F4     ├─ Organulos: Mitocondria  (estado: produce y gasta ATP)
 F4     ├─ Celulas:   Neurona ──usa──▶ Mitocondria
 F5     ├─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
-F5     └─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
+F5     ├─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
+F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez)
 ```
 
 

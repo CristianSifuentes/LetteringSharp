@@ -2,6 +2,7 @@
 // Fase 5 — Interfaces y herencia (orgánulos).
 // Paso 2: segunda implementación de IOrganulo → polimorfismo.
 // Paso 4: implementa DOS interfaces (IOrganulo e IConsumidorAtp).
+// Paso 5: hereda de Organulo (clase base) y además implementa IConsumidorAtp.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -14,10 +15,15 @@ namespace Organismo.Biologia.Organulos;
 // distinto según el objeto real que haya detrás.
 // Fase 5 · Paso 4 — Varias interfaces: se separan por coma. El Ribosoma cumple los dos contratos.
 // Si falta un miembro de cualquiera de ellas → CS0535 (como en el Paso 1).
-public sealed class Ribosoma : IOrganulo, IConsumidorAtp
+// Fase 5 · Paso 5 — Primero la CLASE base y después las interfaces, separadas por coma.
+// Al revés ( : IConsumidorAtp, Organulo ) → error CS1722 (la clase base debe ir primero).
+public sealed class Ribosoma : Organulo, IConsumidorAtp
 {
-    // Contrato IOrganulo (Paso 2)
-    public string Nombre => "Ribosoma";
+    // Fase 5 · Paso 5 — Constructor que pasa el nombre a la base. Nombre (contrato IOrganulo)
+    // ya no se declara aquí: viene de Organulo.
+    public Ribosoma() : base("Ribosoma")
+    {
+    }
 
     // Contrato IConsumidorAtp (Paso 4): fabricar proteínas cuesta ATP por cada aminoácido.
     public int AtpPorAccion => Fisiologia.AtpPorAminoacido;
