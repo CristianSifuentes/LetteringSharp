@@ -142,4 +142,39 @@ public class OrganuloPruebas
         Assert.False(mitocondria is IConsumidorAtp);   // produce ATP, no lo consume
         Assert.False(neurona is IOrganulo);            // es una célula, no un orgánulo
     }
+
+    // Fase 5 · Paso 5 — Las hijas SON Organulo (herencia) y, a través de la base, IOrganulo.
+    [Fact]
+    public void MitocondriaYRibosomaHeredanDeOrganulo()
+    {
+        // Arrange
+        Organulo[] organulos = new Organulo[] { new Mitocondria(), new Ribosoma() };
+
+        // Act + Assert
+        foreach (var organulo in organulos)
+        {
+            Assert.IsAssignableFrom<IOrganulo>(organulo);   // la base cumple la interfaz por ellas
+        }
+    }
+
+    // Fase 5 · Paso 5 — El Nombre vive en la base; cada hija lo fija con : base("...").
+    [Fact]
+    public void ElNombreLlegaDesdeElConstructorDeLaBase()
+    {
+        // Arrange + Act
+        Organulo mitocondria = new Mitocondria(atpInicial: 10);   // pasa por : this(...) y : base(...)
+        Organulo ribosoma = new Ribosoma();
+
+        // Assert
+        Assert.Equal("Mitocondria", mitocondria.Nombre);
+        Assert.Equal("Ribosoma", ribosoma.Nombre);
+    }
+
+    // Fase 5 · Paso 5 — Organulo es abstracta: no se puede instanciar.
+    // new Organulo("x") ni siquiera compila (CS0144); aquí se comprueba con reflexión.
+    [Fact]
+    public void OrganuloEsAbstracta()
+    {
+        Assert.True(typeof(Organulo).IsAbstract);
+    }
 }

@@ -9,6 +9,7 @@
 // Paso 7: constructor normal y encadenar constructores con : this(...).
 // Paso 8: campo private readonly y la convención _nombre.
 // Fase 5 · Paso 1: implementa la interfaz IOrganulo.
+// Fase 5 · Paso 5: hereda de la clase abstracta Organulo (que ya cumple IOrganulo).
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -23,14 +24,12 @@ namespace Organismo.Biologia.Organulos;
 //            Pensada para objetos con identidad y estado que cambia (Paso 2 en adelante).
 //            No admite 'with':  mitocondria with { }  → error CS8858.
 // sealed: igual que en los records de la Fase 3, nadie puede heredar de ella.
-// Fase 5 · Paso 1 — ': IOrganulo' → Mitocondria se compromete a cumplir el contrato IOrganulo.
-public sealed class Mitocondria : IOrganulo
+// Fase 5 · Paso 1 — ': IOrganulo' → Mitocondria se comprometía a cumplir el contrato IOrganulo.
+// Fase 5 · Paso 5 — Ahora ': Organulo' → HEREDA de la clase base. Organulo ya cumple IOrganulo,
+// así que Mitocondria lo sigue cumpliendo sin escribirlo. Nombre ya no se declara aquí:
+// lo recibe de la base (se lo pasa el constructor con : base("Mitocondria")).
+public sealed class Mitocondria : Organulo
 {
-    // Fase 5 · Paso 1 — Implementación del contrato: la interfaz pedía  string Nombre { get; }.
-    // Aquí debe ser 'public' (los miembros de interfaz se implementan como públicos).
-    // Propiedad calculada (Fase 3/4) que siempre devuelve el mismo texto.
-    public string Nombre => "Mitocondria";
-
     // Fase 4 · Paso 8 — const privada: valor por defecto, solo visible dentro de la clase.
     private const int CapacidadPorDefecto = 1000;
 
@@ -75,7 +74,11 @@ public sealed class Mitocondria : IOrganulo
     // Aplica el invariante del Paso 4 también al NACER: no hay mitocondrias con ATP negativo.
     // Fase 4 · Paso 8 — Este es ahora el constructor "principal": el único que asigna
     // _capacidadMaxima (readonly: el constructor es el último sitio donde se puede).
-    public Mitocondria(int atpInicial, int capacidadMaxima)
+    // Fase 5 · Paso 5 — ': base("Mitocondria")' llama al constructor de Organulo ANTES que este.
+    // Orden al hacer new: 1) constructor de la base (fija Nombre)  2) constructor de la hija.
+    // Los otros dos constructores encadenan con : this(...) hasta llegar aquí, así que
+    // el nombre se pasa a la base en un solo sitio.
+    public Mitocondria(int atpInicial, int capacidadMaxima) : base("Mitocondria")
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacidadMaxima);
         ArgumentOutOfRangeException.ThrowIfNegative(atpInicial);
