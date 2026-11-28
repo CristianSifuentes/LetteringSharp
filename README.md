@@ -1,6 +1,126 @@
 # LetteringSharp
 This is a repository for practice deep c# 0 to master 
 
+# Mapa del organismo
+
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 3**.
+
+```mermaid
+classDiagram
+    direction LR
+
+    namespace Organismo_Biologia {
+        class Fisiologia {
+            <<static · F2>>
+            +const double TemperaturaNormal
+            +const double PotencialReposoMv
+            +const double UmbralDisparoMv
+            +const int AtpRespiracionAerobica
+            +const int AtpGlucolisis
+            +const int AtpPorImpulso
+            +const int AtpPorContraccion
+            +TimeSpan VidaGlobuloRojo$
+        }
+        class Ensamblado {
+            <<internal static · F3>>
+            ~ProporcionGc(string secuencia)$ double
+        }
+    }
+
+    namespace Moleculas {
+        class Adn {
+            <<sealed record · F3>>
+            +string Secuencia
+            +int Longitud
+            +double ContenidoGc
+            +Adn Humano$
+            +Replicar() Adn
+        }
+        class Bases {
+            <<file static · F3>>
+            -const string Validas
+            +Validar(string secuencia)$ string
+        }
+        class Glucosa {
+            <<sealed record · F3>>
+            +int Moleculas
+        }
+        class ImpulsoElectrico {
+            <<sealed record · F3>>
+            +double Milivoltios
+        }
+        class Hormona {
+            <<sealed record · F3>>
+            +string Nombre
+            +double Concentracion
+        }
+    }
+
+    namespace Organulos {
+        class IOrganulo {
+            <<interface · F5>>
+            +string Nombre
+        }
+        class Mitocondria {
+            <<sealed class · F4>>
+            -const int CapacidadPorDefecto
+            -readonly int _capacidadMaxima
+            +string Nombre
+            +int Atp
+            +bool EstaAgotada
+            +int CapacidadMaxima
+            +Respirar(Glucosa glucosa) void
+            +Respirar(int moleculas) void
+            +Gastar(int atp) void
+        }
+        class Ribosoma {
+            <<sealed class · F5>>
+            +string Nombre
+        }
+    }
+
+    namespace Celulas {
+        class Neurona {
+            <<sealed class · F4>>
+            -readonly Mitocondria _mitocondria
+            +int Impulsos
+            +Disparar() void
+        }
+    }
+
+    IOrganulo <|.. Mitocondria : implementa
+    IOrganulo <|.. Ribosoma : implementa
+    Neurona o-- Mitocondria : tiene (referencia)
+    Mitocondria ..> Glucosa : respira
+    Mitocondria ..> Fisiologia : usa constantes
+    Neurona ..> Fisiologia : usa constantes
+    Adn ..> Bases : valida con
+    Adn ..> Ensamblado : calcula GC con
+```
+
+Cómo leerlo:
+- **Cajas:** cada tipo, con su clase de tipo y la fase en que apareció (`F2` a `F5`).
+- **Prefijos de los miembros:** `+` es `public`, `-` es `private` y `~` es `internal`. Los miembros con `$` son `static`.
+- **Flechas:**
+
+| Flecha | Significado | Ejemplo |
+|---|---|---|
+| `<\|..` (triángulo y línea discontinua) | implementa una interfaz | `Mitocondria` implementa `IOrganulo` |
+| `o--` (rombo) | tiene una referencia a otro objeto | `Neurona` guarda su `Mitocondria` |
+| `..>` (línea discontinua) | usa o depende de | `Mitocondria` usa `Glucosa` y `Fisiologia` |
+
+Cómo ha crecido:
+
+```
+F1  Solución ── Biologia.dll · cuerpo (App) · Pruebas
+F2  └─ Fisiologia (constantes «globales»)
+F3     ├─ Moleculas: Adn, Glucosa, ImpulsoElectrico, Hormona  (datos inmutables)
+F3     ├─ Ensamblado (internal) · Bases (file)
+F4     ├─ Organulos: Mitocondria  (estado: produce y gasta ATP)
+F4     ├─ Celulas:   Neurona ──usa──▶ Mitocondria
+F5     └─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
+```
+
 
 # Fase1
 
