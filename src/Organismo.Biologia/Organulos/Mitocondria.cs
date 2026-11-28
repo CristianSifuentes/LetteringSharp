@@ -8,6 +8,7 @@
 // Paso 6: sobrecarga de métodos.
 // Paso 7: constructor normal y encadenar constructores con : this(...).
 // Paso 8: campo private readonly y la convención _nombre.
+// Fase 5 · Paso 1: implementa la interfaz IOrganulo.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -22,8 +23,14 @@ namespace Organismo.Biologia.Organulos;
 //            Pensada para objetos con identidad y estado que cambia (Paso 2 en adelante).
 //            No admite 'with':  mitocondria with { }  → error CS8858.
 // sealed: igual que en los records de la Fase 3, nadie puede heredar de ella.
-public sealed class Mitocondria
+// Fase 5 · Paso 1 — ': IOrganulo' → Mitocondria se compromete a cumplir el contrato IOrganulo.
+public sealed class Mitocondria : IOrganulo
 {
+    // Fase 5 · Paso 1 — Implementación del contrato: la interfaz pedía  string Nombre { get; }.
+    // Aquí debe ser 'public' (los miembros de interfaz se implementan como públicos).
+    // Propiedad calculada (Fase 3/4) que siempre devuelve el mismo texto.
+    public string Nombre => "Mitocondria";
+
     // Fase 4 · Paso 8 — const privada: valor por defecto, solo visible dentro de la clase.
     private const int CapacidadPorDefecto = 1000;
 
