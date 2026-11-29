@@ -11,6 +11,7 @@
 // Fase 5 · Paso 1: implementa la interfaz IOrganulo.
 // Fase 5 · Paso 5: hereda de la clase abstracta Organulo (que ya cumple IOrganulo).
 // Fase 5 · Paso 6: implementa el método abstracto Funcionar() con override.
+// Fase 5 · Paso 7: reemplaza el método virtual Describir() y reutiliza el de la base.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -133,6 +134,11 @@ public sealed class Mitocondria : Organulo
     // de Organulo. Su forma de "funcionar" es respirar una molécula de glucosa.
     // Reutiliza Respirar(int) (Paso 6 de la Fase 4), que a su vez delega en Respirar(Glucosa).
     public override void Funcionar() => Respirar(1);
+
+    // Fase 5 · Paso 7 — 'override' de un método VIRTUAL: reemplaza la versión de Organulo,
+    // pero no la tira: 'base.Describir()' llama a la versión de la base (que da el Nombre)
+    // y la Mitocondria le añade su estado. Así el formato del nombre vive en un solo sitio.
+    public override string Describir() => $"{base.Describir()}: {Atp}/{CapacidadMaxima} ATP";
 
     // Fase 4 · Paso 4 — Invariante: una regla que el objeto cumple SIEMPRE → Atp >= 0.
     // Orden obligatorio: 1) validar  2) cambiar el estado.

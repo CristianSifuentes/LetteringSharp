@@ -3,7 +3,17 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 6**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 7**.
+
+### Niveles de organización biológica
+
+Dónde encaja el código dentro de los 14 niveles de la biología, de lo más simple (abajo) a lo más complejo (arriba). Hoy el proyecto cubre moléculas, orgánulos y células, y apunta al organismo.
+
+![Niveles de organización biológica y qué modela el proyecto](docs/mapa/niveles-organizacion.jpg)
+
+Se genera con `python3 docs/mapa/generar_niveles.py`.
+
+### Tipos y relaciones
 
 ![Mapa del organismo: círculos (tipos) y flechas (relaciones)](docs/mapa/mapa-organismo.jpg)
 
@@ -74,6 +84,7 @@ classDiagram
             <<abstract class · F5>>
             +string Nombre
             +Funcionar()* void
+            +Describir() string
         }
         class Mitocondria {
             <<sealed class · F4>>
@@ -86,6 +97,7 @@ classDiagram
             +Respirar(int moleculas) void
             +Gastar(int atp) void
             +Funcionar() void
+            +Describir() string
         }
         class Ribosoma {
             <<sealed class · F5>>
@@ -142,7 +154,8 @@ F4     ├─ Celulas:   Neurona ──usa──▶ Mitocondria
 F5     ├─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
 F5     ├─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
 F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez;
-                                                         cada hija implementa Funcionar() a su manera)
+                                                         cada hija implementa Funcionar() a su manera;
+                                                         Describir() es virtual: Mitocondria lo amplía)
 ```
 
 
