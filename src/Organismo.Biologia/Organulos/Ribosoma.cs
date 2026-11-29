@@ -3,6 +3,7 @@
 // Paso 2: segunda implementación de IOrganulo → polimorfismo.
 // Paso 4: implementa DOS interfaces (IOrganulo e IConsumidorAtp).
 // Paso 5: hereda de Organulo (clase base) y además implementa IConsumidorAtp.
+// Paso 6: implementa el método abstracto Funcionar() con override.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -27,4 +28,12 @@ public sealed class Ribosoma : Organulo, IConsumidorAtp
 
     // Contrato IConsumidorAtp (Paso 4): fabricar proteínas cuesta ATP por cada aminoácido.
     public int AtpPorAccion => Fisiologia.AtpPorAminoacido;
+
+    // Fase 5 · Paso 6 — Estado propio del Ribosoma (Fase 4 · Paso 2: get público, set privado).
+    public int Aminoacidos { get; private set; }
+
+    // Fase 5 · Paso 6 — 'override': la forma del Ribosoma de "funcionar" es enlazar
+    // un aminoácido más a la proteína que fabrica. Nada que ver con la Mitocondria,
+    // pero los dos responden a la misma llamada: organulo.Funcionar().
+    public override void Funcionar() => Aminoacidos++;
 }
