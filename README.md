@@ -3,7 +3,7 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 7**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 8**.
 
 ### Niveles de organización biológica
 
@@ -82,9 +82,13 @@ classDiagram
         }
         class Organulo {
             <<abstract class · F5>>
+            -const int DesgasteMaximo
             +string Nombre
+            #int Desgaste
+            +bool NecesitaReparacion
             +Funcionar()* void
             +Describir() string
+            #Desgastar() void
         }
         class Mitocondria {
             <<sealed class · F4>>
@@ -132,7 +136,7 @@ classDiagram
 
 Cómo leerlo:
 - **Cajas:** cada tipo, con su clase de tipo y la fase en que apareció (`F2` a `F5`).
-- **Prefijos de los miembros:** `+` es `public`, `-` es `private` y `~` es `internal`. Los miembros con `$` son `static` y los que llevan `*` son `abstract`.
+- **Prefijos de los miembros:** `+` es `public`, `#` es `protected`, `-` es `private` y `~` es `internal`. Los miembros con `$` son `static` y los que llevan `*` son `abstract`.
 - **Flechas:**
 
 | Flecha | Significado | Ejemplo |
@@ -155,7 +159,8 @@ F5     ├─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato co
 F5     ├─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
 F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez;
                                                          cada hija implementa Funcionar() a su manera;
-                                                         Describir() es virtual: Mitocondria lo amplía)
+                                                         Describir() es virtual: Mitocondria lo amplía;
+                                                         Desgaste es protected: solo base e hijas)
 ```
 
 

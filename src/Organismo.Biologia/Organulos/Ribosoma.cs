@@ -5,6 +5,7 @@
 // Paso 5: hereda de Organulo (clase base) y además implementa IConsumidorAtp.
 // Paso 6: implementa el método abstracto Funcionar() con override.
 // Paso 7: NO reemplaza Describir() (virtual): usa la versión de Organulo tal cual.
+// Paso 8: usa el miembro protected Desgastar() de la base.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -36,7 +37,12 @@ public sealed class Ribosoma : Organulo, IConsumidorAtp
     // Fase 5 · Paso 6 — 'override': la forma del Ribosoma de "funcionar" es enlazar
     // un aminoácido más a la proteína que fabrica. Nada que ver con la Mitocondria,
     // pero los dos responden a la misma llamada: organulo.Funcionar().
-    public override void Funcionar() => Aminoacidos++;
+    // Fase 5 · Paso 8 — También se desgasta al funcionar (Desgastar es protected en Organulo).
+    public override void Funcionar()
+    {
+        Aminoacidos++;
+        Desgastar();
+    }
 
     // Fase 5 · Paso 7 — Aquí NO hay 'override string Describir()': como es virtual (no abstract),
     // no es obligatorio. ribosoma.Describir() ejecuta la versión de Organulo → "Ribosoma".
