@@ -10,6 +10,7 @@
 // Paso 8: campo private readonly y la convención _nombre.
 // Fase 5 · Paso 1: implementa la interfaz IOrganulo.
 // Fase 5 · Paso 5: hereda de la clase abstracta Organulo (que ya cumple IOrganulo).
+// Fase 5 · Paso 6: implementa el método abstracto Funcionar() con override.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -127,6 +128,11 @@ public sealed class Mitocondria : Organulo
     // Delega en la otra versión en vez de copiar la fórmula: la lógica vive en un solo sitio,
     // y la validación llega gratis: new Glucosa(-1) ya lanza (Fase 3).
     public void Respirar(int moleculas) => Respirar(new Glucosa(moleculas));
+
+    // Fase 5 · Paso 6 — 'override': la implementación de Mitocondria del método abstracto
+    // de Organulo. Su forma de "funcionar" es respirar una molécula de glucosa.
+    // Reutiliza Respirar(int) (Paso 6 de la Fase 4), que a su vez delega en Respirar(Glucosa).
+    public override void Funcionar() => Respirar(1);
 
     // Fase 4 · Paso 4 — Invariante: una regla que el objeto cumple SIEMPRE → Atp >= 0.
     // Orden obligatorio: 1) validar  2) cambiar el estado.

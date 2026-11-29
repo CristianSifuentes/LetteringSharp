@@ -3,7 +3,7 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 5**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 6**.
 
 ```mermaid
 classDiagram
@@ -69,6 +69,7 @@ classDiagram
         class Organulo {
             <<abstract class · F5>>
             +string Nombre
+            +Funcionar()* void
         }
         class Mitocondria {
             <<sealed class · F4>>
@@ -80,10 +81,13 @@ classDiagram
             +Respirar(Glucosa glucosa) void
             +Respirar(int moleculas) void
             +Gastar(int atp) void
+            +Funcionar() void
         }
         class Ribosoma {
             <<sealed class · F5>>
             +int AtpPorAccion
+            +int Aminoacidos
+            +Funcionar() void
         }
     }
 
@@ -112,7 +116,7 @@ classDiagram
 
 Cómo leerlo:
 - **Cajas:** cada tipo, con su clase de tipo y la fase en que apareció (`F2` a `F5`).
-- **Prefijos de los miembros:** `+` es `public`, `-` es `private` y `~` es `internal`. Los miembros con `$` son `static`.
+- **Prefijos de los miembros:** `+` es `public`, `-` es `private` y `~` es `internal`. Los miembros con `$` son `static` y los que llevan `*` son `abstract`.
 - **Flechas:**
 
 | Flecha | Significado | Ejemplo |
@@ -133,7 +137,8 @@ F4     ├─ Organulos: Mitocondria  (estado: produce y gasta ATP)
 F4     ├─ Celulas:   Neurona ──usa──▶ Mitocondria
 F5     ├─ Organulos: IOrganulo ◁── Mitocondria, Ribosoma  (contrato común)
 F5     ├─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HACEN, no por lo que SON)
-F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez)
+F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez;
+                                                         cada hija implementa Funcionar() a su manera)
 ```
 
 

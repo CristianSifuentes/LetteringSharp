@@ -177,4 +177,40 @@ public class OrganuloPruebas
     {
         Assert.True(typeof(Organulo).IsAbstract);
     }
+
+    // Fase 5 · Paso 6 — La misma llamada (Funcionar) ejecuta el override de cada hija.
+    [Fact]
+    public void CadaOrganuloFuncionaASuManera()
+    {
+        // Arrange
+        var mitocondria = new Mitocondria();
+        var ribosoma = new Ribosoma();
+        Organulo[] organulos = new Organulo[] { mitocondria, ribosoma };
+
+        // Act: el bucle no sabe ni le importa qué hace cada uno
+        foreach (var organulo in organulos)
+        {
+            organulo.Funcionar();
+        }
+
+        // Assert: cada uno cambió SU estado a su manera
+        Assert.Equal(Fisiologia.AtpRespiracionAerobica, mitocondria.Atp);   // respiró 1 glucosa → 30
+        Assert.Equal(1, ribosoma.Aminoacidos);                              // enlazó 1 aminoácido
+    }
+
+    // Fase 5 · Paso 6 — Funcionar varias veces acumula (estado de la Fase 4).
+    [Fact]
+    public void FuncionarVariasVecesAcumula()
+    {
+        // Arrange
+        Organulo ribosoma = new Ribosoma();
+
+        // Act
+        ribosoma.Funcionar();
+        ribosoma.Funcionar();
+        ribosoma.Funcionar();
+
+        // Assert: para leer Aminoacidos hay que bajar al tipo concreto (Paso 3)
+        Assert.True(ribosoma is Ribosoma r && r.Aminoacidos == 3);
+    }
 }
