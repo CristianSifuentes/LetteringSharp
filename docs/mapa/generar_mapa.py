@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ACTUALIZADO = "Fase 5 · Paso 6"
+ACTUALIZADO = "Fase 5 · Paso 7"
 
 # --------------------------------------------------------------------------
 # Datos: lo único que hay que tocar al crecer el proyecto
@@ -35,8 +35,8 @@ NODOS = {
     "Fisiologia":       (1300, 345, "static",    "F2", "constantes de ATP"),
     "IConsumidorAtp":   (1660, 345, "interface", "F5", "AtpPorAccion"),
     "IOrganulo":        (950, 830,  "interface", "F5", "Nombre"),
-    "Organulo":         (950, 1220, "abstract",  "F5", "Nombre · Funcionar()*"),
-    "Mitocondria":      (1350, 1480, "class",    "F4", "Atp · Respirar · Gastar"),
+    "Organulo":         (950, 1220, "abstract",  "F5", "Nombre · Funcionar()*\nDescribir() virtual"),
+    "Mitocondria":      (1350, 1480, "class",    "F4", "Atp · Respirar · Gastar\nDescribir() override"),
     "Ribosoma":         (1560, 1000, "class",    "F5", "Aminoacidos"),
     "Neurona":          (2230, 1050, "class",    "F4", "Impulsos · Disparar()"),
 }
@@ -178,7 +178,8 @@ def circulo(d, nombre, x, y, tipo, fase, miembros):
         d.ellipse(caja, outline=borde, width=5)
     texto_centrado(d, x, y - 38, nombre, F_NOMBRE)
     texto_centrado(d, x, y - 4, f"{etiqueta_tipo} · {fase}", F_TIPO, borde)
-    texto_centrado(d, x, y + 34, miembros, F_MIEMBROS, "#57606A")
+    for i, renglon in enumerate(miembros.split("\n")):   # varias líneas con \n
+        texto_centrado(d, x, y + 34 + i * 24, renglon, F_MIEMBROS, "#57606A")
 
 
 def leyenda(d, y):

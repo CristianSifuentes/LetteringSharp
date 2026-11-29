@@ -2,6 +2,7 @@
 // Fase 5 — Interfaces y herencia (orgánulos).
 // Paso 5: clase abstracta (base común) y llamar a su constructor con : base(...).
 // Paso 6: método abstracto que cada hija está obligada a implementar (override).
+// Paso 7: método virtual que la hija PUEDE reemplazar (override) y ampliar con base.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -30,4 +31,14 @@ public abstract class Organulo(string nombre) : IOrganulo
     // Frente a la interfaz: aquí la obligación viene de la BASE, junto con el estado
     // compartido (Nombre) que la interfaz no podía dar.
     public abstract void Funcionar();
+
+    // Fase 5 · Paso 7 — Método VIRTUAL: SÍ tiene cuerpo (una versión por defecto).
+    // Cada hija decide:
+    //   - no hacer nada  → usa esta versión tal cual (Ribosoma).
+    //   - 'override'     → la reemplaza; puede llamar a esta con base.Describir() (Mitocondria).
+    // abstract frente a virtual:
+    //   abstract → sin cuerpo, la hija ESTÁ OBLIGADA a implementarlo (Paso 6).
+    //   virtual  → con cuerpo, la hija PUEDE reemplazarlo si quiere.
+    // Sin 'virtual' no se puede hacer override: un override de un método normal → error CS0506.
+    public virtual string Describir() => Nombre;
 }

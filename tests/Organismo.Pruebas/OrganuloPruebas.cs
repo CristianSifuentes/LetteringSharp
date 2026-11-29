@@ -213,4 +213,51 @@ public class OrganuloPruebas
         // Assert: para leer Aminoacidos hay que bajar al tipo concreto (Paso 3)
         Assert.True(ribosoma is Ribosoma r && r.Aminoacidos == 3);
     }
+
+    // Fase 5 · Paso 7 — Ribosoma no reemplaza Describir(): usa la versión virtual de la base.
+    [Fact]
+    public void ElRibosomaUsaElDescribirDeLaBase()
+    {
+        // Arrange
+        var ribosoma = new Ribosoma();
+
+        // Act
+        var descripcion = ribosoma.Describir();
+
+        // Assert
+        Assert.Equal("Ribosoma", descripcion);
+    }
+
+    // Fase 5 · Paso 7 — Mitocondria reemplaza Describir() y amplía la de la base con base.Describir().
+    [Fact]
+    public void LaMitocondriaAmpliaElDescribirDeLaBase()
+    {
+        // Arrange
+        var mitocondria = new Mitocondria(atpInicial: 30);
+
+        // Act
+        var descripcion = mitocondria.Describir();
+
+        // Assert: "Mitocondria" viene de base.Describir(); el resto lo añade el override
+        Assert.Equal("Mitocondria: 30/1000 ATP", descripcion);
+    }
+
+    // Fase 5 · Paso 7 — Aunque la variable sea de tipo Organulo, se ejecuta el override
+    // del objeto REAL (despacho virtual). Por eso un foreach sobre Organulo[] da textos distintos.
+    [Fact]
+    public void DescribirSeResuelveSegunElObjetoReal()
+    {
+        // Arrange
+        Organulo[] organulos = new Organulo[] { new Mitocondria(), new Ribosoma() };
+        var descripciones = "";
+
+        // Act
+        foreach (var organulo in organulos)
+        {
+            descripciones += organulo.Describir() + " | ";
+        }
+
+        // Assert
+        Assert.Equal("Mitocondria: 0/1000 ATP | Ribosoma | ", descripciones);
+    }
 }
