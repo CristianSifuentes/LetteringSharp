@@ -260,4 +260,39 @@ public class OrganuloPruebas
         // Assert
         Assert.Equal("Mitocondria: 0/1000 ATP | Ribosoma | ", descripciones);
     }
+
+    // Fase 5 · Paso 8 — Un orgánulo nuevo no necesita reparación.
+    // Desgaste es protected: desde aquí (fuera de la jerarquía) no se puede leer → CS0122.
+    // Solo vemos la conclusión pública: NecesitaReparacion.
+    [Fact]
+    public void UnOrganuloNuevoNoNecesitaReparacion()
+    {
+        // Arrange + Act
+        Organulo ribosoma = new Ribosoma();
+
+        // Assert
+        Assert.False(ribosoma.NecesitaReparacion);
+    }
+
+    // Fase 5 · Paso 8 — Al funcionar 100 veces, el desgaste protected llega al máximo.
+    // 'for' (nuevo): repite un bloque un número conocido de veces.
+    [Theory]
+    [InlineData(99, false)]
+    [InlineData(100, true)]
+    public void FuncionarDesgastaHastaNecesitarReparacion(int veces, bool esperado)
+    {
+        // Arrange
+        Organulo[] organulos = new Organulo[] { new Mitocondria(), new Ribosoma() };
+
+        // Act + Assert: las dos hijas usan el mismo Desgastar() protected de la base
+        foreach (var organulo in organulos)
+        {
+            for (var i = 0; i < veces; i++)
+            {
+                organulo.Funcionar();
+            }
+
+            Assert.Equal(esperado, organulo.NecesitaReparacion);
+        }
+    }
 }

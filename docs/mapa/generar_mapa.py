@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ACTUALIZADO = "Fase 5 · Paso 7"
+ACTUALIZADO = "Fase 5 · Paso 8"
 
 # --------------------------------------------------------------------------
 # Datos: lo único que hay que tocar al crecer el proyecto
@@ -35,7 +35,7 @@ NODOS = {
     "Fisiologia":       (1300, 345, "static",    "F2", "constantes de ATP"),
     "IConsumidorAtp":   (1660, 345, "interface", "F5", "AtpPorAccion"),
     "IOrganulo":        (950, 830,  "interface", "F5", "Nombre"),
-    "Organulo":         (950, 1220, "abstract",  "F5", "Nombre · Funcionar()*\nDescribir() virtual"),
+    "Organulo":         (950, 1220, "abstract",  "F5", "Nombre · Funcionar()*\nDescribir() virtual\n# Desgaste"),
     "Mitocondria":      (1350, 1480, "class",    "F4", "Atp · Respirar · Gastar\nDescribir() override"),
     "Ribosoma":         (1560, 1000, "class",    "F5", "Aminoacidos"),
     "Neurona":          (2230, 1050, "class",    "F4", "Impulsos · Disparar()"),
@@ -211,7 +211,7 @@ def leyenda(d, y):
             punta(d, fin, 1, 0, estilo, color)
         d.text((x + 125, y2 - 13), rel, font=F_LEYENDA, fill=TEXTO)
         x += 330
-    d.text((x, y2 - 13), "F2…F5 = fase en que apareció   ·   * = abstracto",
+    d.text((x, y2 - 13), "F2…F5 = fase   ·   * = abstracto   ·   # = protected",
            font=F_LEYENDA, fill="#57606A")
 
 
