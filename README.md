@@ -5,6 +5,10 @@ This is a repository for practice deep c# 0 to master
 
 Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 6**.
 
+![Mapa del organismo: círculos (tipos) y flechas (relaciones)](docs/mapa/mapa-organismo.jpg)
+
+La imagen se genera con `python3 docs/mapa/generar_mapa.py` (necesita Pillow). Para actualizarla, edita las listas `NODOS` y `FLECHAS` del script y vuelve a ejecutarlo. Debajo está el mismo mapa en Mermaid, con todos los miembros de cada tipo.
+
 ```mermaid
 classDiagram
     direction LR
