@@ -3,7 +3,7 @@ This is a repository for practice deep c# 0 to master
 
 # Mapa del organismo
 
-Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 8**.
+Cómo está organizado el código **ahora mismo** (se actualiza en cada paso). Última actualización: **Fase 5 · Paso 9**.
 
 ### Niveles de organización biológica
 
@@ -160,7 +160,8 @@ F5     ├─ IConsumidorAtp ◁── Ribosoma, Neurona  (agrupa por lo que HAC
 F5     └─ Organulo (abstract) ◀── Mitocondria, Ribosoma  (base común: el Nombre vive una sola vez;
                                                          cada hija implementa Funcionar() a su manera;
                                                          Describir() es virtual: Mitocondria lo amplía;
-                                                         Desgaste es protected: solo base e hijas)
+                                                         Desgaste es protected: solo base e hijas;
+                                                         herencia simple: 1 clase base + N interfaces; hojas sealed)
 ```
 
 

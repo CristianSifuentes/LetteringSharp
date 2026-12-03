@@ -6,6 +6,7 @@
 // Paso 6: implementa el método abstracto Funcionar() con override.
 // Paso 7: NO reemplaza Describir() (virtual): usa la versión de Organulo tal cual.
 // Paso 8: usa el miembro protected Desgastar() de la base.
+// Paso 9: 1 clase base + N interfaces, y sealed.
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -18,6 +19,9 @@ namespace Organismo.Biologia.Organulos;
 // distinto según el objeto real que haya detrás.
 // Fase 5 · Paso 4 — Varias interfaces: se separan por coma. El Ribosoma cumple los dos contratos.
 // Si falta un miembro de cualquiera de ellas → CS0535 (como en el Paso 1).
+// Fase 5 · Paso 9 — Resumen de la herencia en C#:
+//   UNA clase base (Organulo)  +  CUANTAS interfaces haga falta (IConsumidorAtp, ...).
+//   sealed: nadie puede heredar de Ribosoma (CS0509).
 // Fase 5 · Paso 5 — Primero la CLASE base y después las interfaces, separadas por coma.
 // Al revés ( : IConsumidorAtp, Organulo ) → error CS1722 (la clase base debe ir primero).
 public sealed class Ribosoma : Organulo, IConsumidorAtp

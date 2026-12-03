@@ -5,6 +5,7 @@
 using Organismo.Biologia;
 using Organismo.Biologia.Celulas;
 using Organismo.Biologia.Organulos;
+using Organismo.Biologia.Moleculas;
 
 namespace Organismo.Pruebas;
 
@@ -293,6 +294,53 @@ public class OrganuloPruebas
             }
 
             Assert.Equal(esperado, organulo.NecesitaReparacion);
+        }
+    }
+
+    // Fase 5 · Paso 9 — Cadena de herencia: object → Organulo → Mitocondria.
+    // Reflexión: typeof(T).BaseType dice de qué clase hereda T (siempre UNA).
+    [Fact]
+    public void LaCadenaDeHerenciaTieneUnaSolaBasePorNivel()
+    {
+        Assert.Equal(typeof(Organulo), typeof(Mitocondria).BaseType);
+        Assert.Equal(typeof(Organulo), typeof(Ribosoma).BaseType);
+        Assert.Equal(typeof(object), typeof(Organulo).BaseType);   // la raíz de todo
+    }
+
+    // Fase 5 · Paso 9 — Una sola clase base, pero varias interfaces.
+    [Fact]
+    public void ElRibosomaTieneUnaBaseYVariasInterfaces()
+    {
+        // Act
+        var interfaces = typeof(Ribosoma).GetInterfaces();
+
+        // Assert: IOrganulo (heredada a través de Organulo) + IConsumidorAtp (propia)
+        Assert.Contains(typeof(IOrganulo), interfaces);
+        Assert.Contains(typeof(IConsumidorAtp), interfaces);
+        Assert.Equal(2, interfaces.Length);
+    }
+
+    // Fase 5 · Paso 9 — sealed cierra la cadena: las hojas no se pueden heredar, la base sí.
+    // class X : Mitocondria { }  ni siquiera compila (CS0509).
+    [Fact]
+    public void LasHojasEstanSelladasYLaBaseNo()
+    {
+        Assert.True(typeof(Mitocondria).IsSealed);
+        Assert.True(typeof(Ribosoma).IsSealed);
+        Assert.False(typeof(Organulo).IsSealed);   // abstract: existe PARA que hereden de ella
+    }
+
+    // Fase 5 · Paso 9 — Lo que viene de 'object' está en cualquier tipo, aunque no lo escribas.
+    [Fact]
+    public void TodoHeredaDeObject()
+    {
+        // Arrange
+        object[] cosas = new object[] { new Mitocondria(), new Ribosoma(), new Glucosa(1), 42, "ATP" };
+
+        // Act + Assert: ToString() existe en todos porque lo declara object
+        foreach (var cosa in cosas)
+        {
+            Assert.False(string.IsNullOrEmpty(cosa.ToString()));
         }
     }
 }

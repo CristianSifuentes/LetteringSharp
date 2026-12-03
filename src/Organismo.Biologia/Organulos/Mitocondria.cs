@@ -13,6 +13,7 @@
 // Fase 5 · Paso 6: implementa el método abstracto Funcionar() con override.
 // Fase 5 · Paso 7: reemplaza el método virtual Describir() y reutiliza el de la base.
 // Fase 5 · Paso 8: usa el miembro protected Desgastar() de la base.
+// Fase 5 · Paso 9: una sola clase base y 'sealed' (fin de la cadena de herencia).
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -27,6 +28,11 @@ namespace Organismo.Biologia.Organulos;
 //            Pensada para objetos con identidad y estado que cambia (Paso 2 en adelante).
 //            No admite 'with':  mitocondria with { }  → error CS8858.
 // sealed: igual que en los records de la Fase 3, nadie puede heredar de ella.
+// Fase 5 · Paso 9 — Ahora que hay herencia, 'sealed' cobra sentido: Mitocondria es el FINAL
+// de la cadena  object → Organulo → Mitocondria.
+//   class MitocondriaMutante : Mitocondria { }  → error CS0509 (no se hereda de un tipo sealed).
+// Por qué sellar: Mitocondria protege invariantes (Atp >= 0, capacidad). Una hija podría
+// romperlos con un override; sellándola, su comportamiento es exactamente el que se probó.
 // Fase 5 · Paso 1 — ': IOrganulo' → Mitocondria se comprometía a cumplir el contrato IOrganulo.
 // Fase 5 · Paso 5 — Ahora ': Organulo' → HEREDA de la clase base. Organulo ya cumple IOrganulo,
 // así que Mitocondria lo sigue cumpliendo sin escribirlo. Nombre ya no se declara aquí:

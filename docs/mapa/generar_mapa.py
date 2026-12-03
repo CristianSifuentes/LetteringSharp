@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ACTUALIZADO = "Fase 5 · Paso 8"
+ACTUALIZADO = "Fase 5 · Paso 9"
 
 # --------------------------------------------------------------------------
 # Datos: lo único que hay que tocar al crecer el proyecto

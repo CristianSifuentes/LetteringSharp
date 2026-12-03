@@ -4,6 +4,7 @@
 // Paso 6: método abstracto que cada hija está obligada a implementar (override).
 // Paso 7: método virtual que la hija PUEDE reemplazar (override) y ampliar con base.
 // Paso 8: protected, lo que ven la base y sus hijas, pero nadie de fuera.
+// Paso 9: herencia SIMPLE: una sola clase base (las interfaces sí pueden ser varias).
 // ============================================================================
 
 // Fase 2 — Namespace file-scoped. Fase 3: la carpeta Organulos/ se refleja en el namespace.
@@ -16,6 +17,12 @@ namespace Organismo.Biologia.Organulos;
 //     aquí guarda el Nombre una sola vez, en vez de repetirlo en cada orgánulo.
 //   - Cumple IOrganulo por todas sus hijas: quien hereda de Organulo ya es un IOrganulo.
 // Herencia: 'class Mitocondria : Organulo' → Mitocondria ES UN Organulo y recibe su Nombre.
+//
+// Fase 5 · Paso 9 — En C# una clase hereda de UNA sola clase (herencia simple):
+//   class Hibrido : Organulo, Neurona { }  → error CS1721 (no puede tener varias clases base).
+// Lo que sí puede tener son VARIAS interfaces (Paso 4): Ribosoma : Organulo, IConsumidorAtp.
+// Y aunque no se escriba, Organulo hereda de 'object', la raíz de TODOS los tipos de .NET:
+// de ahí vienen ToString(), Equals() y GetHashCode().
 //
 // Primary constructor (Fase 4 · Paso 9): toda hija DEBE pasarle un nombre con : base("...").
 // Si una hija no lo hace → error CS7036 (falta el argumento 'nombre').
